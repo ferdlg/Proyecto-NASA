@@ -1,7 +1,8 @@
 body{
     background: #131313;
     display: flex;
+    flex-direction: column;
     min-width: 320px;
-    max-height: 100vh;
+    min-height: 100vh;
     margin: 0;
   }
