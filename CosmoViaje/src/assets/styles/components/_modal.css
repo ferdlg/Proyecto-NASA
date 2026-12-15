@@ -1,15 +1,83 @@
-.modal__container {
-  display: block;
-  margin: auto;
+.modal__stage {
+  position: fixed;
+  inset: 0;
+  display: flex;
   align-items: center;
   justify-content: center;
+  padding: 24px;
+  outline: none;
+}
+
+.modal__lens {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 0%,
+    transparent 38%,
+    rgba(0, 0, 0, 0.5) 62%,
+    rgba(0, 0, 0, 0.86) 100%
+  );
+  pointer-events: none;
+  animation: lens-open 0.78s ease forwards;
+}
+
+.modal__container {
+  position: relative;
+  z-index: 2;
+  display: flex;
   background-color: #1a1a1a;
   padding: 30px;
   border-radius: 10px;
   box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.8);
-  width: 90%;
-  max-width: 1000px;
-  z-index: 4;
+  width: min(1000px, 100%);
+  max-height: calc(100vh - 48px);
+  overflow: hidden;
+  animation: scope-open 0.78s cubic-bezier(0.16, 0.8, 0.24, 1) both;
+}
+
+.modal--shut .modal__container {
+  animation: scope-shut 0.5s ease-in forwards;
+}
+
+.modal--shut .modal__lens {
+  animation: lens-shut 0.5s ease-in forwards;
+}
+
+@keyframes scope-open {
+  0% {
+    clip-path: circle(8px at 50% 50%);
+    opacity: 0.2;
+  }
+  18% {
+    opacity: 1;
+  }
+  100% {
+    clip-path: circle(120vmax at 50% 50%);
+    opacity: 1;
+  }
+}
+
+@keyframes scope-shut {
+  0% {
+    clip-path: circle(120vmax at 50% 50%);
+    opacity: 1;
+  }
+  100% {
+    clip-path: circle(8px at 50% 50%);
+    opacity: 0.15;
+  }
+}
+
+@keyframes lens-open {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes lens-shut {
+  from { opacity: 1; }
+  to { opacity: 0; }
 }
 
 @media (max-width: 768px) {
@@ -26,6 +94,25 @@
   border-radius: 8px;
   padding: 20px;
   width: 100%;
+  min-height: 0;
+  max-height: 100%;
+}
+
+.modal__photo {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  max-height: min(34vh, 320px);
+  object-fit: contain;
+  border-radius: 8px;
+  margin: 0 auto;
+  flex: none;
+}
+
+.modal__content-box > :not(.modal__close-button) {
+  min-height: 0;
+  overflow: auto;
 }
 
 @media (max-width: 768px) {
@@ -64,6 +151,7 @@
 }
 
 .modal__close-button {
+  flex: none;
   margin-top: 20px;
   align-self: center;
   background-color: #ff5a5a;
@@ -79,5 +167,21 @@
   .modal__close-button {
     font-size: 14px;
     padding: 8px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal__container,
+  .modal__lens {
+    animation: none;
+  }
+
+  .modal__lens {
+    display: none;
+  }
+
+  .modal__container {
+    clip-path: none;
+    opacity: 1;
   }
 }

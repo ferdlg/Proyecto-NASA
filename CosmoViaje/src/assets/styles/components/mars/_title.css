@@ -4,15 +4,26 @@
 .container__subtitle{
     background-color: transparent;
 }
-.container__button-link{
-    text-decoration: none;
-    color: white;
+.container__title-text,
+.container__subtitle-text {
+    margin: 0;
+    line-height: 1.35;
 }
-.container__button-back{
-    background-color: rgb(13, 7, 59);
+
+@media (max-width: 767px) {
+    .container__title-text {
+        font-size: 1.45rem;
+    }
+    .container__subtitle-text {
+        font-size: 1rem;
+    }
 }
-@media (max-width: 768px) {
-    .container__title, .container__subtitle {
-        font-size:0.8rem ;
+
+@media (min-width: 1600px) {
+    .container__title-text {
+        font-size: 2.6rem;
+    }
+    .container__subtitle-text {
+        font-size: 1.35rem;
     }
 }

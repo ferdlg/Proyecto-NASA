@@ -3,10 +3,11 @@ import Description from '../../components/landingPage/PageExoplanets/Description
 import Buttons from '../../components/landingPage/PageExoplanets/Buttons';
 import ButtonBack from '../../components/ButtonBack/button';
 import '../../assets/styles/pages/_Exoplanets.css'
+import '../../assets/styles/pages/_arrive.css'
 
 function ExoplanetPage() {
     return (
-        <div className="exoplanetPage">
+        <div className="exoplanetPage place-arrive" data-place>
             <img src='../../assets/Images/planeta.svg' alt="Planeta" className='planet-image' />
             <img src='../../assets/Images/planeta.svg' alt="Planeta" className='planet-image-right' />
             <img src='../../assets/Images/planeta.svg' alt="Planeta" className='planet-image-right2' />

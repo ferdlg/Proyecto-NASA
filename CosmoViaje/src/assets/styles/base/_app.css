@@ -2,10 +2,142 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+}
+html,
+body {
   overflow-x: hidden;
 }
 #root {
   margin: 0 auto;
   text-align: center;
+  width: 100%;
   min-width: 100%;
+}
+
+.btn-primary,
+.explore-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 22px;
+  border: 2px solid #080527;
+  border-radius: 999px;
+  background: #080527;
+  color: #fff;
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 1rem;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-primary:hover,
+.explore-button:hover {
+  background: #1c1660;
+  border-color: #1c1660;
+  color: #fff;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 22px;
+  border: 2px solid #fff;
+  border-radius: 999px;
+  background: transparent;
+  color: #fff;
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 1rem;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+
+.btn-primary:focus-visible,
+.explore-button:focus-visible,
+.btn-secondary:focus-visible {
+  outline: 2px solid #c9c4ff;
+  outline-offset: 3px;
+}
+
+.button-row,
+.page__mars-btn,
+.page__stars-btn,
+.exoplanetPage__buttons,
+.button-group {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+}
+
+.gallery-status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 8px 0 4px;
+  color: #131313;
+}
+
+.gallery-skeleton {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  width: 100%;
+}
+
+.gallery-skeleton__card {
+  height: 220px;
+  border-radius: 24px;
+  background: linear-gradient(90deg, #e4e4e4 25%, #f7f7f7 50%, #e4e4e4 75%);
+  background-size: 200% 100%;
+  animation: gallery-shimmer 1.2s ease-in-out infinite;
+}
+
+@keyframes gallery-shimmer {
+  0% { background-position: 100% 0; }
+  100% { background-position: -100% 0; }
+}
+
+@media (max-width: 767px) {
+  .button-row,
+  .page__mars-btn,
+  .page__stars-btn,
+  .exoplanetPage__buttons,
+  .button-group {
+    flex-direction: column;
+    width: min(280px, 100%);
+  }
+
+  .btn-primary,
+  .btn-secondary,
+  .explore-button {
+    width: 100%;
+    max-width: 280px;
+  }
+}
+
+@media (min-width: 768px) {
+  .gallery-skeleton {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 1024px) {
+  .gallery-skeleton {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
 }

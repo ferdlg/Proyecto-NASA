@@ -1,73 +1,67 @@
 .gallery__exoplanets {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    grid-template-areas: "title gallery";
-    height: 100vh;
-    align-items: center;
-    justify-content: center;
-    padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(1680px, calc(100% - 32px));
+  flex: 1 0 auto;
+  margin: 0 auto;
+  padding: 32px 0 48px;
+  gap: 16px;
 }
 
 .gallery__exoplanets-title {
-    grid-area: title;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: min(720px, 100%);
+  text-align: center;
 }
 
-.gallery__exoplanets__section-gallery {
-    grid-area: gallery;
+.gallery__exoplanets-img {
+  display: flex;
+  justify-content: center;
+  width: min(220px, 60%);
+}
+
+.gallery__exoplanets-img-alien {
+  width: 100%;
+  height: auto;
+}
+
+.gallery__exoplanets__section-gallery,
+.gallery__exoplanets-gallery {
+  width: 100%;
 }
 
 .gallery__exoplanets-gallery {
-    border-radius: 1rem;
-    background-color: rgba(240, 248, 255, 0.537);
-    padding: 1rem;
+  border-radius: 1rem;
+  background-color: rgba(240, 248, 255, 0.537);
+  padding: 16px;
 }
-
-@media (max-width: 768px) {
-    .gallery__exoplanets {
-        display: flex;
-        flex-direction: column;
-        height: auto; 
-    }
-    
-    .gallery__exoplanets-title {
-        width: 80vw; 
-        text-align: center; 
-    }
-
-    .gallery__exoplanets__section-gallery {
-        flex-direction: column;
-        align-items: center;
-        width: 100%; 
-    }
-}
-
-@media (min-width: 768px) and (max-width: 1024px) {
-    .gallery__exoplanets-title {
-        width: 60vw; 
-        text-align: center;
-    }
-
-    .gallery__exoplanets__section-gallery {
-        display: flex;
-        justify-content: center; 
-    }
-}
-
 
 @media (min-width: 1024px) {
-    .gallery__exoplanets {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        grid-template-areas: "title gallery";
-    }
+  .gallery__exoplanets {
+    display: grid;
+    grid-template-columns: minmax(240px, 0.8fr) minmax(0, 1.4fr);
+    align-items: center;
+    gap: 24px;
+    padding-top: 48px;
+  }
 
-    .gallery__exoplanets-title {
-        width: 40vw; 
-        text-align: left; 
-    }
+  .gallery__exoplanets-title {
+    width: 100%;
+  }
+}
 
-    .gallery__exoplanets__section-gallery {
-        display: flex;
-        justify-content: center; 
-    }
+@media (min-width: 1600px) {
+  .gallery__exoplanets {
+    width: min(1680px, calc(100% - 96px));
+    gap: 40px;
+    padding-top: 64px;
+  }
+
+  .gallery__exoplanets-gallery {
+    padding: 24px;
+  }
 }

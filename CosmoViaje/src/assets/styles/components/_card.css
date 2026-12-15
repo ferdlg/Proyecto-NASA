@@ -18,6 +18,27 @@
   position: relative;
 }
 
+.card--rise {
+  opacity: 0;
+  transform: translateY(48px);
+}
+
+.card--rise.card--visible {
+  animation: card-rise 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+  animation-delay: var(--rise-delay, 0ms);
+}
+
+@keyframes card-rise {
+  from {
+    opacity: 0;
+    transform: translateY(48px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .planet-icon {
   position: relative;
   display: flex;
@@ -45,6 +66,50 @@
   z-index: 0;
 }
 
+.card--exoplanets .planet {
+  background: radial-gradient(circle at 35% 35%, #fff6c8, #d24c4c 46%, #8f2a2a);
+}
+
+.card--stars .planet {
+  background: radial-gradient(circle at 35% 35%, #fff6c8, #f0b429 46%, #c47b12);
+}
+
+.card--earth .planet {
+  background: radial-gradient(circle at 35% 35%, #fff6c8, #4da3e0 46%, #1a5f9e);
+}
+
+.card--disabled {
+  opacity: 0.72;
+}
+
+.card--disabled.card--rise.card--visible {
+  animation-name: card-rise-muted;
+}
+
+.card--disabled .planet {
+  filter: grayscale(1);
+}
+
+.card--disabled .explore-button,
+.card--disabled .explore-button:hover,
+.card--disabled .explore-button:disabled {
+  background: #8d8d98;
+  border-color: #8d8d98;
+  color: #f4f4f6;
+  cursor: not-allowed;
+}
+
+@keyframes card-rise-muted {
+  from {
+    opacity: 0;
+    transform: translateY(48px);
+  }
+  to {
+    opacity: 0.72;
+    transform: translateY(0);
+  }
+}
+
 .card h2 {
   font-size: 20px;
   color: #333;
@@ -57,19 +122,31 @@
   margin-bottom: 20px;
 }
 
-.explore-button {
-  background-color: #080527;
-  border: none;
-  padding: 10px 20px;
-  border-radius: 20px;
-  font-size: 14px;
-  cursor: pointer;
-}
-.explore-button-link{
-  text-decoration: none;
-  color: #fff;
+@media (prefers-reduced-motion: reduce) {
+  .card--rise,
+  .card--rise.card--visible {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+
+  .card--rise.card--disabled,
+  .card--rise.card--disabled.card--visible {
+    opacity: 0.72;
+  }
 }
 
-.explore-button:hover {
-  background-color: #333;
+@media (min-width: 1600px) {
+  .card {
+    width: 320px;
+    padding: 28px;
+  }
+
+  .card h2 {
+    font-size: 24px;
+  }
+
+  .card p {
+    font-size: 16px;
+  }
 }

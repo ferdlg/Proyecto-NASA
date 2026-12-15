@@ -1,14 +1,11 @@
-import Button from '@mui/material/Button';
-import '../../assets/styles/components/mars/_title.css';
-import { Link } from 'react-router-dom';
+import TravelLink from "../TravelLink/TravelLink";
 
-const ButtonMars =()=>{
-    return(
-        <div className='container__button'>    
-        <Button variant="contained" color="success" className='container__button-btn'>
-            <Link to="/Mars-gallery" className='container__button-link'>Explorar</Link>
-        </Button>
-        </div>
-    )
-} 
+const ButtonMars = () => {
+  return (
+    <TravelLink to="/Mars-gallery" className="btn-primary">
+      Explorar
+    </TravelLink>
+  );
+};
+
 export default ButtonMars;

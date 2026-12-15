@@ -1,4 +1,5 @@
-import { Box, Card, CardContent, Typography , Button} from '@mui/material';
+import { Card, CardContent } from '@mui/material';
+import '../../assets/styles/components/_cardData.css';
 
 const DataCard = ({ children }) => {
   return(

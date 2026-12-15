@@ -1,35 +1,238 @@
 .landing {
-  display: grid;
-  grid-template-columns: 1fr 2fr;
-  grid-template-areas:
-    "rocket header"
-    "button button"
-    "cloud cloud"
-    "cards cards";
-}
-.landing__header{
-  grid-area: header;
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: space-around;
-}
-.landing__rocket{
-  grid-area: rocket;
+  justify-content: center;
+  box-sizing: border-box;
+  width: min(1680px, calc(100% - 32px));
+  flex: 1 0 auto;
+  margin: 0 auto;
+  padding: 32px 0 48px;
+  gap: 20px;
 }
 
-.landing__cloud{
-  grid-area: cloud;
-}
-
-.landing__sections{
-  grid-area: cards;
+.landing__header {
   display: flex;
-  justify-content: space-around;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  width: min(720px, 100%);
 }
-@media (max-width:768px) {
+
+.landing__rocket,
+.landing__cloud,
+.landing__sections {
+  width: 100%;
+}
+
+.landing__sections {
+  display: none;
+  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+
+.landing--launched {
+  justify-content: center;
+  gap: 28px;
+  padding-top: 24px;
+  padding-bottom: 32px;
+  box-sizing: border-box;
+}
+
+.landing--launched .landing__sections {
+  display: flex;
+  width: min(420px, 100%);
+}
+
+.landing--launched .landing__cloud {
+  height: 0;
+  overflow: hidden;
+}
+
+.landing--launched .rocket-container {
+  height: auto;
+  overflow: visible;
+  align-items: center;
+}
+
+.landing--launched .rocket {
+  width: 108px;
+  animation: none;
+}
+
+.landing--launched .card {
+  width: 100%;
+  max-width: none;
+}
+
+.landing--launched .card--rise.card--visible {
+  animation-delay: calc(0.2s + var(--rise-delay, 0ms));
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .landing {
+    padding-top: 40px;
+    gap: 28px;
+  }
+
+  .landing__sections {
+    flex-direction: row;
+    align-items: stretch;
+    gap: 20px;
+  }
+
+  .landing--launched {
+    gap: 32px;
+  }
+
+  .landing--launched .landing__sections {
+    width: min(920px, 100%);
+    gap: 20px;
+  }
+
+  .landing--launched .card {
+    flex: 1 1 0;
+    width: auto;
+  }
+
+  .landing--launched .rocket {
+    width: 124px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .landing {
+    display: grid;
+    grid-template-columns: minmax(200px, 1fr) minmax(0, 2fr);
+    grid-template-areas:
+      "rocket header"
+      "cloud cloud"
+      "cards cards";
+    align-items: center;
+    column-gap: 24px;
+    row-gap: 12px;
+    padding-top: 24px;
+  }
+
+  .landing__rocket { grid-area: rocket; }
   .landing__header {
+    grid-area: header;
+    width: 100%;
+    gap: 28px;
+    padding-inline: 24px;
+  }
+  .landing__cloud { grid-area: cloud; }
+
+  .landing .text-cosmo {
+    font-size: clamp(3.4rem, 4.8vw, 5.2rem);
+  }
+
+  .landing .text-welcome {
+    max-width: 34ch;
+    font-size: 1.45rem;
+    line-height: 1.45;
+  }
+
+  .landing__header .btn-primary {
+    min-height: 58px;
+    padding: 14px 40px;
+    font-size: 1.25rem;
+  }
+
+  .landing.landing--launched {
+    display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
+    gap: 40px;
+  }
+
+  .landing.landing--launched .landing__rocket,
+  .landing.landing--launched .landing__header,
+  .landing.landing--launched .landing__cloud,
+  .landing.landing--launched .landing__sections {
+    grid-area: auto;
+    width: min(1120px, 100%);
+  }
+
+  .landing.landing--launched .landing__rocket {
+    width: auto;
+  }
+
+  .landing.landing--launched .landing__sections {
+    justify-content: center;
+    gap: 28px;
+  }
+
+  .landing.landing--launched .card {
+    flex: 1 1 0;
+    width: auto;
+    max-width: none;
+    padding: 28px 24px;
+  }
+
+  .landing.landing--launched .rocket {
+    width: 190px;
+  }
+
+  .landing__sections {
+    grid-area: cards;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 32px;
+  }
 }
+
+@media (min-width: 1600px) {
+  .landing {
+    width: min(1680px, calc(100% - 96px));
+    padding-top: 48px;
+    padding-bottom: 72px;
+    column-gap: 48px;
+    row-gap: 20px;
+  }
+
+  .landing__header {
+    gap: 32px;
+  }
+
+  .landing .text-cosmo {
+    font-size: 5.6rem;
+  }
+
+  .landing .text-welcome {
+    font-size: 1.65rem;
+  }
+
+  .landing__header .btn-primary {
+    min-height: 64px;
+    padding: 16px 48px;
+    font-size: 1.35rem;
+  }
+
+  .landing__sections {
+    gap: 48px;
+  }
+
+  .landing.landing--launched {
+    gap: 48px;
+  }
+
+  .landing.landing--launched .landing__sections {
+    width: min(1360px, 100%);
+    gap: 40px;
+  }
+
+  .landing.landing--launched .card {
+    padding: 36px 28px;
+  }
+
+  .landing.landing--launched .rocket {
+    width: 220px;
+  }
 }
