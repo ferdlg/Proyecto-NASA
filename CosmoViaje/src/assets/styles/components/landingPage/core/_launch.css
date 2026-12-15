@@ -1,0 +1,85 @@
+.launch-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 46%, rgba(5, 19, 39, 0) 22%, rgba(5, 8, 20, 0.88) 78%);
+  animation: launch-cover 1.8s ease-in forwards;
+}
+
+.landing--flying .landing__header,
+.landing--flying .landing__cloud,
+.landing--flying .landing__sections {
+  transform-origin: center center;
+  animation: immerse-layer 1.8s cubic-bezier(0.4, 0.05, 0.2, 1) forwards;
+}
+
+@keyframes immerse-layer {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0.45;
+  }
+}
+
+@keyframes launch-cover {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+.landing--flying {
+  pointer-events: none;
+}
+
+.landing--cruise {
+  pointer-events: none;
+}
+
+.landing--launched .landing__header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  width: min(720px, calc(100% - 48px));
+  margin-inline: auto;
+  animation: header-ascend 0.22s linear forwards;
+  pointer-events: none;
+}
+
+.launch-overlay--cruise {
+  background: radial-gradient(circle at 50% 42%, rgba(5, 19, 39, 0) 26%, rgba(5, 8, 20, 0.5) 84%);
+  animation: cruise-veil 1.05s ease-in-out forwards;
+}
+
+@keyframes header-ascend {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes cruise-veil {
+  0% { opacity: 0; }
+  30% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.landing--flying .landing__cloud {
+  position: relative;
+  z-index: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .launch-overlay,
+  .landing--launched .landing__header {
+    animation: none;
+  }
+
+  .landing--launched .landing__header {
+    opacity: 0;
+    visibility: hidden;
+  }
+}

@@ -1,13 +1,9 @@
-import React from 'react';
-import Button from '@mui/material/Button';
-
-
-const ButtonNasa = () => {
+const ButtonNasa = ({ onLaunch }) => {
   return (
-    <Button variant="contained" onClick={() => {document.getElementById('landing__sections').scrollIntoView({ behavior: 'smooth' });}}>
+    <button type="button" className="btn-primary" onClick={onLaunch}>
       Despegar
-    </Button>
-)
+    </button>
+  );
 };
 
 export default ButtonNasa;
