@@ -1,0 +1,168 @@
+@keyframes arrive-scene {
+  from {
+    opacity: 0.35;
+    transform: scale(1.55);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes arrive-up {
+  from {
+    opacity: 0;
+    transform: scale(1.45);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes arrive-from-left {
+  from {
+    opacity: 0;
+    transform: translateX(-20px) scale(1.5);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes arrive-from-right {
+  from {
+    opacity: 0;
+    transform: translateX(20px) scale(1.5);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.place-arrive .gallery__mars-title,
+.place-arrive .gallery__stars-title,
+.place-arrive .gallery__exoplanets-title {
+  animation: arrive-up 0.7s ease-out 0.12s both;
+}
+
+.place-arrive .gallery__mars-img {
+  animation: arrive-up 0.8s ease-out 0.28s both;
+}
+
+.place-arrive .gallery__mars-gallery,
+.place-arrive .gallery__stars-gallery,
+.place-arrive .gallery__exoplanets-gallery {
+  animation: arrive-up 0.85s ease-out 0.42s both;
+}
+
+.place-depart {
+  transform-origin: center 42%;
+  animation: depart-scene 1s ease-in forwards;
+  pointer-events: none;
+}
+
+body.travel-open {
+  overflow: hidden;
+}
+
+body.travel-open .time-launcher,
+body.travel-open .time-dock {
+  opacity: 0;
+}
+
+.travel-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 58%, rgba(5, 19, 39, 0) 16%, rgba(5, 8, 20, 0.78) 78%);
+  animation: travel-cover 1s ease-in forwards;
+}
+
+.travel-rocket {
+  position: fixed;
+  z-index: 80;
+  left: 50%;
+  bottom: 10vh;
+  width: min(108px, 24vw);
+  height: auto;
+  pointer-events: none;
+  transform-origin: center center;
+  animation: travel-return 1s linear forwards;
+}
+
+@keyframes depart-scene {
+  to {
+    opacity: 0;
+    transform: scale(1.32);
+  }
+}
+
+@keyframes travel-cover {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes travel-return {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 28px) rotate(-12deg) scale(0.86);
+  }
+  18% {
+    opacity: 1;
+    transform: translate(calc(-50% - 10px), -4vh) rotate(-12deg) scale(0.92);
+  }
+  46% {
+    opacity: 1;
+    transform: translate(calc(-50% - 72px), -28vh) rotate(16deg) scale(0.98);
+  }
+  74% {
+    opacity: 1;
+    transform: translate(calc(-50% + 40px), -58vh) rotate(-8deg) scale(1.04);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -92vh) rotate(4deg) scale(1.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .place-arrive .page__mars-background,
+  .place-arrive .page__mars-title,
+  .place-arrive .page__mars-subtitle,
+  .place-arrive .page__mars-btn,
+  .place-arrive .page_mars-images,
+  .place-arrive .planet-image,
+  .place-arrive .planet-image-right,
+  .place-arrive .planet-image-right2,
+  .place-arrive .exoplanetPage__description,
+  .place-arrive .exoplanetPage__buttons,
+  .place-arrive .astronaut-group,
+  .place-arrive .page__stars-title,
+  .place-arrive .page__stars-subtitle,
+  .place-arrive .page__stars-btn,
+  .place-arrive .page__stars-images,
+  .place-arrive .page__earth-title,
+  .place-arrive .page__earth-subtitle,
+  .place-arrive .page__earth-btn,
+  .place-arrive .page__earth-images,
+  .place-arrive .gallery__mars-title,
+  .place-arrive .gallery__stars-title,
+  .place-arrive .gallery__earth-title,
+  .place-arrive .gallery__exoplanets-title,
+  .place-arrive .gallery__mars-img,
+  .place-arrive .gallery__mars-gallery,
+  .place-arrive .gallery__stars-gallery,
+  .place-arrive .gallery__earth-gallery,
+  .place-arrive .gallery__exoplanets-gallery,
+  .place-depart,
+  .travel-veil,
+  .travel-rocket {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}

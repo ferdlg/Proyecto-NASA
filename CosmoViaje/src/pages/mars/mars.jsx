@@ -2,12 +2,13 @@ import ButtonMars from "../../components/utils/button"
 import Subtitle from "../../components/utils/subtitle"
 import Title from "../../components/utils/title"
 import "../../assets/styles/pages/_mars.css"
+import "../../assets/styles/pages/_arrive.css"
 import ButtonBack from "../../components/ButtonBack/button"
 
 
 const MarsPage = ()=>{
     return(
-        <div className="page__mars">
+        <div className="page__mars place-arrive" data-place>
             <div className="page__mars-background">
                 <img src="../../assets/Images/pages/mars/fondo-paisaje-marte.png" alt="fondo-paisaje-marte" className="page__mars-background-img" />
             </div>
@@ -15,7 +16,7 @@ const MarsPage = ()=>{
                 <Title text={'BIENVENIDX AL UNIVERSO DE MARTE'}></Title>
             </div>
             <div className="page__mars-subtitle">
-                <Subtitle text={'Aqui encontraras una increible variedad de imagenes tomadas por el rover Curiosity de la NASA en su expedicion a Marte, Diviertete!'}></Subtitle>
+                <Subtitle text={'Aquí encontrarás una increíble variedad de imágenes tomadas por el rover Curiosity de la NASA en su expedición a Marte. ¡Diviértete!'}></Subtitle>
             </div>
             <div className="page__mars-btn">
                 <ButtonMars className="page__mars-btn-item"></ButtonMars>
